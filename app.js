@@ -11,7 +11,7 @@ const jwt = require('jsonwebtoken')
 const bcrypt = require('bcryptjs')
 const ejs = require('ejs')
 const { IncomingWebhook } = require('@slack/webhook')
-const cors = require('cors')
+
 
 const adapter = new PrismaPg({connectionString: process.env.DATABASE_URL})
 const prisma = new PrismaClient({adapter})

@@ -1,0 +1,65 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+ 
+  
+}
+
+
+model User{
+  id Int @id @default(autoincrement())
+  username String @unique
+  email String @unique
+  passwordHash String
+  createdAt  DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  projects Project[]
+}
+
+model Project{
+  id Int @id @default(autoincrement())
+  userId Int
+  user User @relation(fields: [userId], references: [id])
+  name String
+  apiKey String @unique     //Generated Token for Tracker.js
+  slackwebhookurl String?   //for client's slack alerts
+  jiraIntegrationConfig Json? //JSON for Jira/Linear API keys/config)
+  emailservicesconfig Json?  //JSON for email service API keys/config)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  frustrationEvents FrustrationEvent[] 
+
+}
+
+model FrustrationEvent{
+  id Int @id @default(autoincrement())
+  projectId Int
+  project Project @relation(fields: [projectId], references: [id])
+  userId String?   //from client side if available
+  sessionId String
+  url String
+  elementSelector String
+  eventType String
+  message String
+  timestamp DateTime @default(now())
+  deviceInfo Json
+  status String   //(e.g., detected , analyzed , recovery_initiated , recovered ,ignored )
+  geminiAnalysis Json?   // root cause, suggested fix)
+  recoveryEmailContent String? //Text of the email sent
+  slackNotificationId Int?
+  jiraTicketId Int?
+  createdAt DateTime @default(now())
+
+}
+
+
+
+//PASS SACHINAIREVENUE

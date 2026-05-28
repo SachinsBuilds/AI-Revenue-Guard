@@ -11,9 +11,11 @@ const jwt = require('jsonwebtoken')
 const bcrypt = require('bcryptjs')
 const ejs = require('ejs')
 const { IncomingWebhook } = require('@slack/webhook')
+const cors = require('cors')
 
 const adapter = new PrismaPg({connectionString: process.env.DATABASE_URL})
 const prisma = new PrismaClient({adapter})
+
 
 
 // const urlweb = process.env.data;
@@ -28,7 +30,7 @@ const web = new WebClient(token);
 
 
 app.use(express.json())
-app.use(cors())
+app.use(cors({origin:'https://ai-revenue-guard.vercel.app'}))
 app.set("view engine","ejs")
 app.use(express.urlencoded({extended:true}))
 const transporter = nodemailer.createTransport({

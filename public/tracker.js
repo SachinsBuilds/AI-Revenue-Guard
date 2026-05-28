@@ -58,7 +58,7 @@ setTimeout(() => {
   if(!TagListName.includes(tagssmall) && cursor !== 'pointer' && role===null && !domChanged || deadclickanchor){
         const element = click.target.toString();
 
-          fetch('http://localhost:3001/ingest',{
+          fetch('https://ai-revenue-guard-production.up.railway.app/ingest',{
           method:'POST',
           headers:{'Content-type':'application/json'},
           body:JSON.stringify({apiKey,sessionId,eventType:"dead_click",url:window.location.href,elementSelector:element,message:"Dead Click Detected"})
@@ -83,7 +83,7 @@ setTimeout(() => {
 
         const element = click.target.toString();
 
-        fetch('http://localhost:3001/ingest',{
+        fetch('https://ai-revenue-guard-production.up.railway.app/ingest',{
           method:'POST',
           headers:{'Content-type':'application/json'},
           body:JSON.stringify({apiKey,sessionId,eventType:"rage_clicked",url:window.location.href,elementSelector:element,message:"Rage Click Detected"})
@@ -128,7 +128,7 @@ window.onerror = function pageerror(message,source,lineno,colno,error){
     console.log("Column: ",colno)
     console.log("Error Object: ",error)
     const url = window.location.href
-    fetch('http://localhost:3001/ingest',{
+    fetch('https://ai-revenue-guard-production.up.railway.app/ingest',{
     method:'POST',
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({apiKey,sessionId,url,source,message,error})

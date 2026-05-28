@@ -118,47 +118,47 @@ async function handlefrustrationevent(createevent,geturi){
     console.log("Event Detected",createevent.id)
     if(createevent){
         // Gemini Calling for rage detection
-//         const response = await ai.models.generateContent({
-//             model:'gemini-2.5-flash',
-//             contents:`You are a SAAS debug engineer. A user experienced a ${createevent.eventType} on ${createevent.url} involving 
-//             ${createevent.elementSelector}. The Error Mesaage was ${createevent.message}. Based on this data provide a likely root cause
-//             and a suggest technical fix so that the team fix it fastly `
-//         })
+        const response = await ai.models.generateContent({
+            model:'gemini-2.5-flash',
+            contents:`You are a SAAS debug engineer. A user experienced a ${createevent.eventType} on ${createevent.url} involving 
+            ${createevent.elementSelector}. The Error Mesaage was ${createevent.message}. Based on this data provide a likely root cause
+            and a suggest technical fix so that the team fix it fastly `
+        })
 
-//         const geminiresponse = response.text;
-//         console.log("Gemini Response",geminiresponse)
+        const geminiresponse = response.text;
+        console.log("Gemini Response",geminiresponse)
         
    
 
-//     const emaildraft = await ai.models.generateContent({
-//         model:'gemini-2.5-flash',
-//         contents:`Draft a Polite empatheic email to a user who experienced ${createevent.eventType} on ${createevent.url}.
-//         Acknowledge the issue and tell the team is doing their best to fix the issue very fastly and the root cause was ${geminiresponse} and summarize the 
-//         response so that user knows what error was too and apolozise with 10% flat discount. User's Name is Sachin Mehta `
-//     })
+    const emaildraft = await ai.models.generateContent({
+        model:'gemini-2.5-flash',
+        contents:`Draft a Polite empatheic email to a user who experienced ${createevent.eventType} on ${createevent.url}.
+        Acknowledge the issue and tell the team is doing their best to fix the issue very fastly and the root cause was ${geminiresponse} and summarize the 
+        response so that user knows what error was too and apolozise with 10% flat discount. User's Name is Sachin Mehta `
+    })
     
 
-//     const emailresponse = emaildraft.text;
+    const emailresponse = emaildraft.text;
 
-//     const mailoptions = {
-//     from:process.env.SMTP_USER,
-//     to:'sachinmehtavs@gmail.com',
-//     subject:`${createevent.message}`,
-//     text:`${emailresponse}`
-// }
+    const mailoptions = {
+    from:process.env.SMTP_USER,
+    to:'sachinmehtavs@gmail.com',
+    subject:`${createevent.message}`,
+    text:`${emailresponse}`
+}
 
-// //send mail
+//send mail
 
-// transporter.sendMail(mailoptions,function(error,info){
-//     if(error){
-//         console.log("Error Occured while sending mail",error)
-//     }else{
-//         console.log("Email Sended Successfully",info.response)
-//     }
-// })
+transporter.sendMail(mailoptions,function(error,info){
+    if(error){
+        console.log("Error Occured while sending mail",error)
+    }else{
+        console.log("Email Sended Successfully",info.response)
+    }
+})
 
-// const res = await web.chat.postMessage({channel:conversationId,text:'Hello From Backend'})
-// console.log("Message Sent: ",res.ts)
+const res = await web.chat.postMessage({channel:conversationId,text:'Hello From Backend'})
+console.log("Message Sent: ",res.ts)
 
 const project = await prisma.project.findUnique({
     where:{

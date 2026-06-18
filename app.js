@@ -29,7 +29,29 @@ const web = new WebClient(token);
 
 
 app.use(express.json())
-app.use(cors())
+// app.use(cors())
+
+const allowedOrigins = [
+  'http://localhost:3000', // For local Next.js development
+  'https://ai-revenue-guard.vercel.app' // Replace with your actual production frontend URL
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps, curl, or server-to-server fetches)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true, // Set to true if sending cookies or auth headers
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 app.set("view engine","ejs")
 app.use(express.urlencoded({extended:true}))
 app.use(express.static("public"))

@@ -36,6 +36,7 @@ model Project{
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   frustrationEvents FrustrationEvent[] 
+  sessionReplays SessionReplay[]
 
 }
 
@@ -46,7 +47,7 @@ model FrustrationEvent{
   userId String?   //from client side if available
   sessionId String
   url String
-  elementSelector String
+  elementSelector Json
   eventType String
   message String
   timestamp DateTime @default(now())
@@ -57,9 +58,22 @@ model FrustrationEvent{
   slackNotificationId Int?
   jiraTicketId Int?
   createdAt DateTime @default(now())
-
+  
 }
 
-
+model SessionReplay{
+  id Int @id @default(autoincrement())
+  sessionId String
+  projectId Int
+  project Project @relation(fields: [projectId],references: [id])
+  mouseEvents Json
+  scrollEvents Json
+  createdAt DateTime @default(now())
+  
+  
+  
+}
 
 //PASS SACHINAIREVENUE
+
+// SACHINAIREVENUE
